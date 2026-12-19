@@ -192,6 +192,11 @@ body { font-size:clamp(13px,.875vw,17px); line-height:1.286; }
 .client-cross { text-align:right; font-size:20px; }
 .clients .client-names { margin:0 8vw 3.125vw; padding:0; gap:3vw; text-align:center; }
 .clients .client-names a { color:var(--amber); font-family:var(--display); font-weight:400; font-size:2.2vw; }
+@media(min-width:901px) {
+ .clients .client-names { grid-template-columns:repeat(6,1fr); }
+ .clients .client-names a { grid-column:span 2; }
+ .clients .client-names a:nth-child(4) { grid-column:2 / span 2; }
+}
 .clients #expertise { font-size:13px; max-width:42vw; margin:3vw auto 0; text-align:center; }
 .premium-footer { padding-bottom:2.5vw; }
 .premium-footer .ticker { border:0; }

@@ -26,7 +26,7 @@
 // A new local URL on each navigation keeps Live Server from returning an old stylesheet.
 window.portfolioAssetVersion = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
   ? Date.now().toString(36)
-  : '20261219-clients-2';
+  : '20261219-clients-3';
 for (const file of ['styles.css', 'premium.css', 'fidelity.css']) {
   document.write(`<link rel="stylesheet" href="/${file}?v=${window.portfolioAssetVersion}">`);
 }

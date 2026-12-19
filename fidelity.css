@@ -54,9 +54,14 @@ body { font-family:'DM Sans','IBM Plex Sans',sans-serif; }
 .clients { padding-block:160px 100px; }
 .clients>.micro { display:none; }
 .client-word { display:flex; justify-content:space-between; margin-left:8%!important; font-size:10vw!important; }
-.client-names { border:0; display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:5vw; margin-left:16%; padding-top:25px; }
-.client-names a { font-size:24px; line-height:1.1; border:0; padding:0; text-transform:uppercase; font-weight:600; }
-.client-names a:hover { padding-left:0; opacity:.6; }
+.clients .client-names { border:0; display:block; margin:0 8vw 3.125vw; padding:0; text-align:center; }
+.clients .client-names .client-group { display:inline-block; vertical-align:top; margin:0 .9375vw; }
+.clients .client-names a { position:relative; display:inline-block; border:0; padding:0; letter-spacing:normal; color:var(--amber); text-decoration:none; transition:none; }
+.clients .client-names a:after { content:''; position:absolute; left:auto; right:0; bottom:.12em; height:1px; width:0; background:currentColor; transition:width .3s,left .3s,right .3s; }
+.clients .client-names a:hover { padding-left:0; opacity:1; }
+.clients .client-names a:hover:after { width:100%; left:0; right:auto; }
+.clients .client-names a.client-feature { font-family:var(--display); font-weight:400; font-size:2.25vw; line-height:1; text-transform:uppercase; }
+.clients .client-names a.client-minor { font-family:inherit; font-size:clamp(12px,.875vw,14px); line-height:1.35; font-weight:500; }
 .clients>p { font-size:13px; margin-left:25%; max-width:480px; }
 .premium-footer { color:var(--amber); padding-bottom:50px; }
 .connect { display:flex; justify-content:space-between; padding:80px 0 50px; font-size:10vw; margin-left:8%; line-height:.8; }
@@ -90,8 +95,8 @@ html { scrollbar-color:var(--amber) var(--ink); }
  .barcode { width:110px; height:40px; }
  .hero-side-label { display:none; }
  .selected-work .work-statement { grid-column:8/13; padding-top:35px; }
- .client-names { margin-left:0; }
- .client-names a { font-size:20px; }
+ .clients .client-names a.client-feature { font-size:3.333vw; }
+ .clients .client-names a.client-minor { font-size:clamp(12px,1.6vw,14px); }
 }
 @media(max-width:600px) {
  .wrap { width:calc(100% - 30px); }
@@ -123,8 +128,10 @@ html { scrollbar-color:var(--amber) var(--ink); }
  .card-caption h3 { font-size:23px; }
  .clients { padding-block:45px 70px; }
  .client-word { font-size:16vw!important; margin:0 0 40px!important; }
- .client-names { margin:0; grid-template-columns:1fr; gap:22px; padding:0 15%; }
- .client-names a { font-size:23px; }
+ .clients .client-names { margin:0 5vw 8.621vw; }
+ .clients .client-names .client-group { margin:0 .862vw; }
+ .clients .client-names a.client-feature { font-size:6.207vw; }
+ .clients .client-names a.client-minor { font-size:3.448vw; }
  .clients>p { margin-left:15%; font-size:13px; }
  .connect { margin-left:0; font-size:16vw; padding:60px 0 40px; }
  .footer-grid { grid-template-columns:1fr 1fr; gap:25px; font-size:12px; padding-bottom:40px; }
@@ -190,13 +197,6 @@ body { font-size:clamp(13px,.875vw,17px); line-height:1.286; }
 .client-introduction { display:grid; grid-template-columns:16fr 24fr 24fr 15fr; margin:0 8vw 5vw; gap:1vw; }
 .client-introduction p { font-size:clamp(13px,.875vw,17px); line-height:1.286; }
 .client-cross { text-align:right; font-size:20px; }
-.clients .client-names { margin:0 8vw 3.125vw; padding:0; gap:3vw; text-align:center; }
-.clients .client-names a { color:var(--amber); font-family:var(--display); font-weight:400; font-size:2.2vw; }
-@media(min-width:901px) {
- .clients .client-names { grid-template-columns:repeat(6,1fr); }
- .clients .client-names a { grid-column:span 2; }
- .clients .client-names a:nth-child(4) { grid-column:2 / span 2; }
-}
 .clients #expertise { font-size:13px; max-width:42vw; margin:3vw auto 0; text-align:center; }
 .premium-footer { padding-bottom:2.5vw; }
 .premium-footer .ticker { border:0; }
@@ -283,8 +283,10 @@ body { font-size:clamp(13px,.875vw,17px); line-height:1.286; }
  .client-introduction>span:first-child { display:none; }
  .client-introduction p { font-size:14px; margin-bottom:15px; }
  .client-cross { display:block; text-align:center; margin-top:20px; }
- .clients .client-names { margin:0; gap:20px; display:flex; flex-direction:column; }
- .clients .client-names a { font-size:6.2vw; }
+ .clients .client-names { margin:0 5vw 8.621vw; }
+ .clients .client-names .client-group { margin:0 .862vw; }
+ .clients .client-names a.client-feature { font-size:6.207vw; }
+ .clients .client-names a.client-minor { font-size:3.448vw; }
  .clients #expertise { max-width:none; margin:30px 5vw 0; }
  .connect { display:flex; margin:0; padding:13vw 0 22vw; font-size:14vw; }
  .footer-grid { display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; padding-bottom:12vw; }
